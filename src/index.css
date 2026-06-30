@@ -1,0 +1,461 @@
+/* Web 1.0 Retro Gothic CSS for Novus Sanguis Cult Portal */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap');
+
+/* Reset and Core Styling */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #000000;
+  color: #CCCCCC;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 20px 0;
+}
+
+/* Master Centered Container */
+.web1-container {
+  width: 800px;
+  margin: 0 auto;
+  background-color: #0D0D0D;
+  border: 3px double #8B0000;
+  padding: 15px;
+  box-shadow: 0 0 15px rgba(139, 0, 0, 0.4);
+}
+
+/* Clinical Theme Overrides */
+body.clinical-mode {
+  background-color: #05080A;
+  color: #99CCFF;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body.clinical-mode .web1-container {
+  background-color: #0B131A;
+  border: 3px double #00FF00;
+  box-shadow: 0 0 15px rgba(0, 255, 0, 0.2);
+}
+
+/* Typography styles */
+h1, h2, h3, h4 {
+  font-family: "Times New Roman", Times, serif;
+  letter-spacing: 1px;
+  font-weight: bold;
+}
+
+.title-sectarian {
+  color: #8B0000;
+  text-shadow: 2px 2px 0px #000000;
+}
+
+.title-clinical {
+  color: #00FF00;
+  text-shadow: 1px 1px 0px #003300;
+  font-family: "Courier New", Courier, monospace;
+}
+
+/* Retro Borders */
+.border-dashed-red {
+  border: 2px dashed #8B0000;
+}
+
+.border-dashed-green {
+  border: 2px dashed #00FF00;
+}
+
+.border-double-red {
+  border: 4px double #8B0000;
+}
+
+.border-double-green {
+  border: 4px double #00FF00;
+}
+
+/* Classic Table styling */
+.retro-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+
+.retro-table th, .retro-table td {
+  border: 1px solid #2A2A2A;
+  padding: 8px;
+}
+
+body.clinical-mode .retro-table th, body.clinical-mode .retro-table td {
+  border: 1px solid #1a334d;
+}
+
+.retro-table th {
+  background-color: #151515;
+  color: #8B0000;
+  font-size: 11px;
+  text-transform: uppercase;
+  font-family: "Courier New", Courier, monospace;
+}
+
+body.clinical-mode .retro-table th {
+  background-color: #0f2030;
+  color: #00FF00;
+}
+
+/* Retro inputs & buttons */
+.retro-input {
+  background-color: #000000;
+  border: 2px inset #555555;
+  color: #00FF00;
+  font-family: "Courier New", Courier, monospace;
+  padding: 4px;
+  font-size: 13px;
+  width: 100%;
+}
+
+body.sectarian-mode .retro-input {
+  color: #FF3333;
+  border: 2px inset #8B0000;
+}
+
+.retro-button {
+  background-color: #333333;
+  border: 2px outset #555555;
+  color: #FFFFFF;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: bold;
+  font-size: 12px;
+  padding: 6px 12px;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.retro-button:active {
+  border-style: inset;
+}
+
+body.sectarian-mode .retro-button {
+  background-color: #5F0000;
+  border: 2px outset #8B0000;
+  color: #F5F5F3;
+}
+
+body.clinical-mode .retro-button {
+  background-color: #102a45;
+  border: 2px outset #00FF00;
+  color: #00FF00;
+}
+
+/* Blinking effect */
+.blink {
+  animation: blinker 1.2s linear infinite;
+}
+
+@keyframes blinker {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Scanlines and CRT glass curve */
+.crt-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+  background-size: 100% 3px;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* Custom Guestbook / Registry items */
+.registry-entry {
+  background-color: #070707;
+  border: 1px solid #1A1A1A;
+  padding: 10px;
+  margin-bottom: 8px;
+}
+
+body.clinical-mode .registry-entry {
+  background-color: #061017;
+  border: 1px solid #1a334d;
+}
+
+/* Sound bar visualizer mockup */
+.eq-bar {
+  display: inline-block;
+  width: 3px;
+  background-color: #8B0000;
+  margin-right: 1px;
+}
+
+body.clinical-mode .eq-bar {
+  background-color: #00FF00;
+}
+
+.eq-bar-1 { height: 12px; animation: eq 0.8s ease-in-out infinite alternate; }
+.eq-bar-2 { height: 18px; animation: eq 0.5s ease-in-out infinite alternate; }
+.eq-bar-3 { height: 8px;  animation: eq 0.9s ease-in-out infinite alternate; }
+.eq-bar-4 { height: 15px; animation: eq 0.6s ease-in-out infinite alternate; }
+
+@keyframes eq {
+  0% { transform: scaleY(0.3); }
+  100% { transform: scaleY(1); }
+}
+
+/* Year 2000 Retro additions */
+
+/* Subtle Web 1.0 diagonal textured scanline background for body */
+body.sectarian-mode {
+  background-image: 
+    radial-gradient(circle, #080000 10%, transparent 10%),
+    linear-gradient(rgba(18, 0, 0, 0.4) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 0, 0, 0.4) 1px, transparent 1px);
+  background-size: 8px 8px, 16px 16px, 16px 16px;
+  background-color: #000000;
+}
+
+body.clinical-mode {
+  background-image: 
+    radial-gradient(circle, #000a00 10%, transparent 10%),
+    linear-gradient(rgba(0, 15, 0, 0.4) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 15, 0, 0.4) 1px, transparent 1px);
+  background-size: 8px 8px, 16px 16px, 16px 16px;
+  background-color: #030603;
+}
+
+/* WordArt 3D Text effects for Danny's Homepage vibe */
+.wordart-sectarian {
+  font-family: "Times New Roman", Times, serif;
+  font-style: italic;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #FF1111;
+  text-shadow: 
+    1px 1px 0px #8B0000,
+    2px 2px 0px #700000,
+    3px 3px 0px #500000,
+    4px 4px 0px #300000,
+    5px 5px 6px #000000;
+  letter-spacing: 3px;
+}
+
+.wordart-clinical {
+  font-family: "Courier New", Courier, monospace;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #00FF00;
+  text-shadow: 
+    1px 1px 0px #00AA00,
+    2px 2px 0px #008800,
+    3px 3px 0px #006600,
+    4px 4px 5px #000000;
+  letter-spacing: 2px;
+}
+
+/* Red & Black Caution Stripes (Under Construction / Secure Chamber) */
+.caution-stripes-red {
+  background: repeating-linear-gradient(
+    -45deg,
+    #8B0000,
+    #8B0000 10px,
+    #000000 10px,
+    #000000 20px
+  );
+  height: 12px;
+  width: 100%;
+  border-top: 1px solid #FF0000;
+  border-bottom: 1px solid #FF0000;
+}
+
+.caution-stripes-green {
+  background: repeating-linear-gradient(
+    -45deg,
+    #005500,
+    #005500 10px,
+    #000000 10px,
+    #000000 20px
+  );
+  height: 12px;
+  width: 100%;
+  border-top: 1px solid #00FF00;
+  border-bottom: 1px solid #00FF00;
+}
+
+/* 88x31 Badges ("Banners") at the footer of 2000s pages */
+.badge-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 15px;
+}
+
+.retro-badge-8831 {
+  width: 88px;
+  height: 31px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 8px;
+  font-weight: bold;
+  line-height: 1.1;
+  text-align: center;
+  padding: 2px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+  border: 1px solid #444;
+}
+
+.badge-sanguis-sect {
+  background-color: #000;
+  color: #FF3333;
+  border: 1px solid #8B0000;
+  box-shadow: inset 1px 1px 0px #FF5555, inset -1px -1px 0px #550000;
+}
+
+.badge-sanguis-clin {
+  background-color: #000;
+  color: #00FF00;
+  border: 1px solid #00AA00;
+  box-shadow: inset 1px 1px 0px #55FF55, inset -1px -1px 0px #003300;
+}
+
+.badge-gold {
+  background-color: #332200;
+  color: #FFCC00;
+  border: 1px solid #AA8800;
+}
+
+.badge-blue {
+  background-color: #001133;
+  color: #33AAFF;
+  border: 1px solid #0033AA;
+}
+
+/* Webring box widget */
+.webring-widget {
+  background-color: #070707;
+  border: 2px outset #555555;
+  padding: 8px;
+  margin-top: 20px;
+  text-align: center;
+}
+
+body.sectarian-mode .webring-widget {
+  border: 2px outset #8B0000;
+  background-color: #0A0202;
+}
+
+body.clinical-mode .webring-widget {
+  border: 2px outset #00AA00;
+  background-color: #020A02;
+}
+
+/* Animated drop / gothic icons - STATIC AS REQUESTED */
+.gothic-spin {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+.gothic-spin:hover {
+  transform: scale(1.1);
+}
+
+/* Year 2000 Windows-like/Retro border bevels and panels */
+.retro-bevel-outset {
+  border: 3px outset #555555;
+  background-color: #111111;
+}
+
+body.sectarian-mode .retro-bevel-outset {
+  border: 3px outset #8B0000;
+  background-color: #0d0202;
+}
+
+body.clinical-mode .retro-bevel-outset {
+  border: 3px outset #00AA00;
+  background-color: #020d02;
+}
+
+.retro-bevel-inset {
+  border: 3px inset #333333;
+  background-color: #000000;
+}
+
+body.sectarian-mode .retro-bevel-inset {
+  border: 3px inset #550000;
+  background-color: #050000;
+}
+
+body.clinical-mode .retro-bevel-inset {
+  border: 3px inset #005500;
+  background-color: #000500;
+}
+
+/* Winamp/MIDI player skin wrapper */
+.winamp-player {
+  background-color: #1c1c1c;
+  border: 2px outset #444444;
+  font-family: "Courier New", Courier, monospace;
+  box-shadow: 3px 3px 10px rgba(0,0,0,0.8);
+}
+
+body.sectarian-mode .winamp-player {
+  border-color: #8B0000;
+  background-color: #0f0505;
+}
+
+body.clinical-mode .winamp-player {
+  border-color: #00AA00;
+  background-color: #050f05;
+}
+
+/* Digital counter display */
+.retro-counter-digit {
+  background-color: #000000;
+  border: 1px solid #333;
+  padding: 2px 5px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 14px;
+  font-weight: bold;
+  margin-right: 2px;
+}
+
+body.sectarian-mode .retro-counter-digit {
+  color: #FF0000;
+  border-color: #550000;
+  text-shadow: 0 0 2px #FF0000;
+}
+
+body.clinical-mode .retro-counter-digit {
+  color: #00FF00;
+  border-color: #005500;
+  text-shadow: 0 0 2px #00FF00;
+}
+
+/* Retro dark scrollbars */
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: #000;
+  border-left: 1px solid #222;
+}
+body.sectarian-mode ::-webkit-scrollbar-thumb {
+  background: #500;
+  border: 2px solid #000;
+}
+body.clinical-mode ::-webkit-scrollbar-thumb {
+  background: #005000;
+  border: 2px solid #000;
+}
+

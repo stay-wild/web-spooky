@@ -1,0 +1,6 @@
+{
+  "name": "Novus Sanguis",
+  "description": "Portal oficial de Preservación Genética de Élite. Análisis de linaje, purificación de sangre primigenia y protocolos de trascendencia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
